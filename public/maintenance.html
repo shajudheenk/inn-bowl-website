@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Website Temporarily Unavailable</title>
+  <meta name="description" content="This website is currently paused. Please contact the administrator for assistance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #f7f4ef;
+      --fg: #2e2016;
+      --muted: #8a7664;
+      --muted-light: #b5a695;
+      --border: #ddd5c8;
+      --primary: #8c5a2c;
+      --secondary: #f0ebe3;
+      --blob: rgba(140, 90, 44, 0.06);
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Background blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .blob-left {
+      top: 25%;
+      left: -5rem;
+      width: 24rem;
+      height: 24rem;
+      background: var(--blob);
+    }
+
+    .blob-right {
+      bottom: 25%;
+      right: -5rem;
+      width: 20rem;
+      height: 20rem;
+      background: var(--blob);
+      transition-delay: 0.3s;
+    }
+
+    body.loaded .blob {
+      opacity: 1;
+    }
+
+    /* Main card */
+    .card {
+      position: relative;
+      z-index: 10;
+      max-width: 640px;
+      width: 100%;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    body.loaded .card {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Top decorative rule */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+
+    .divider-line {
+      height: 1px;
+      width: 3rem;
+      background-color: var(--border);
+    }
+
+    .divider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--primary);
+      opacity: 0.4;
+    }
+
+    /* Icon circle */
+    .icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 5rem;
+      height: 5rem;
+      border-radius: 50%;
+      background-color: var(--secondary);
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .icon-wrap svg {
+      width: 2.5rem;
+      height: 2.5rem;
+      color: var(--primary);
+      stroke: var(--primary);
+    }
+
+    /* Heading */
+    h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--fg);
+      margin-bottom: 1.5rem;
+      text-wrap: balance;
+    }
+
+    /* Body text */
+    .desc-primary {
+      font-size: 1.125rem;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 0.75rem;
+    }
+
+    .desc-secondary {
+      font-size: 0.9375rem;
+      color: var(--muted-light);
+      line-height: 1.6;
+      margin-bottom: 3rem;
+    }
+
+    /* Bottom decorative element */
+    .divider-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .divider-bottom-line {
+      height: 1px;
+      width: 4rem;
+      background-color: var(--border);
+    }
+
+    .divider-diamond {
+      width: 7px;
+      height: 7px;
+      background-color: var(--primary);
+      opacity: 0.3;
+      transform: rotate(45deg);
+    }
+
+    /* Footer */
+    footer {
+      position: absolute;
+      bottom: 2rem;
+      left: 0;
+      right: 0;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease 0.5s, transform 0.7s ease 0.5s;
+    }
+
+    body.loaded footer {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer p {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+    }
+
+    @media (max-width: 480px) {
+      .blob-left, .blob-right {
+        width: 14rem;
+        height: 14rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="blob blob-left"></div>
+  <div class="blob blob-right"></div>
+
+  <main class="card">
+
+    <div class="divider" aria-hidden="true">
+      <div class="divider-line"></div>
+      <div class="divider-dot"></div>
+      <div class="divider-line"></div>
+    </div>
+
+    <div class="icon-wrap" aria-hidden="true">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+      </svg>
+    </div>
+
+    <h1>Website temporarily unavailable</h1>
+
+    <p class="desc-primary">Hosting for this website is currently paused.</p>
+    <p class="desc-secondary">For assistance, please contact the website administrator.</p>
+
+    <div class="divider-bottom" aria-hidden="true">
+      <div class="divider-bottom-line"></div>
+      <div class="divider-diamond"></div>
+      <div class="divider-bottom-line"></div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>Service Notification</p>
+  </footer>
+
+  <script>
+    document.body.classList.add('loaded');
+  </script>
+
+</body>
+</html>
