@@ -136,17 +136,6 @@ export function Footer() {
           </div>
           <div className="mt-6 flex flex-col items-center gap-4">
             <CookiePreferencesButton />
-            <p className="text-sm text-secondary-foreground/50">
-              Developed and maintained by{" "}
-              <a
-                href="https://www.dhivinora.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-secondary-foreground/70 underline underline-offset-2 transition-colors hover:text-orange"
-              >
-                Dhivinora Limited
-              </a>
-            </p>
           </div>
         </div>
       </div>
